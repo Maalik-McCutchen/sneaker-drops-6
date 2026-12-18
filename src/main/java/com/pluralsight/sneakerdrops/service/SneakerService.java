@@ -64,4 +64,12 @@ public class SneakerService {
         sneakerRepository.deleteById(id);
         return true;
     }
+
+    public List<Sneaker> search(String brand) {
+
+        if (brand == null) {
+            return sneakerRepository.findAll();
+        }
+        return sneakerRepository.findByBrand(brand);
+    }
 }
